@@ -7,6 +7,7 @@ import { PROMPTS, CLASSES, DIRECTIONS, COURSE_TARGETS, LABEL, promptAsText } fro
 import { categoryLabel, RUBRIC_VERSION } from './rubric.js';
 import * as ev from './evaluator.js';
 import { mountDiagnostic } from './diagnostic.js';
+import { mountPractice, WORKSHEETS, DEFAULT_WORKSHEET } from './practice.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -620,6 +621,8 @@ export function createApp(opts = {}) {
 
   // "Antes de empezar" diagnostic (/antes) — separate tables and routes, no AI.
   mountDiagnostic(app, { db, requireTeacher, limit, parseCookies, setCookie, clearCookie, hmac, cleanName, nameKey });
+  // Practice worksheets (/practica/<id>) — separate tables and routes, no AI.
+  mountPractice(app, { db, requireTeacher, limit, parseCookies, setCookie, clearCookie, hmac, cleanName, nameKey });
 
   app.use('/api/teacher', t);
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
@@ -627,6 +630,8 @@ export function createApp(opts = {}) {
   // ---------- pages ----------
   const pub = path.join(__dirname, '..', 'public');
   app.get('/teacher', (req, res) => res.sendFile(path.join(pub, 'teacher.html')));
+  app.get('/practica', (req, res) => res.redirect('/practica/' + DEFAULT_WORKSHEET));
+  app.get('/practica/:wid', (req, res, next) => (WORKSHEETS[req.params.wid] ? res.sendFile(path.join(pub, 'practica.html')) : next()));
   app.use(express.static(pub, { index: 'index.html', extensions: ['html'] }));
 
   app.locals.db = db; app.locals.processEval = processEval; app.locals.sweep = sweep;
