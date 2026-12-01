@@ -127,7 +127,8 @@ function activityView(act, i) {
   const save = () => store(`${act.key}:${phase}`, Object.fromEntries(Object.entries(inputs).map(([id, el]) => [id, el.value])));
 
   const head = h('div', { class: 'part-head' },
-    h('div', { class: 'eyebrow' }, `Actividad #${num(act.key)}`), h('h1', {}, act.title), h('p', { class: 'directions' }, act.directions));
+    h('div', { class: 'eyebrow' }, `Actividad #${num(act.key)}`), h('h1', {}, act.title), h('p', { class: 'directions' }, act.directions),
+    act.pages ? h('p', { class: 'pages-ref' }, '📖 Libro de recursos: ', h('b', {}, act.pages)) : null);
   const bar = statusBar(act, s, phase);
   const body = h('div', {});
   const textual = ['grid', 'sentence', 'open'].includes(act.type);

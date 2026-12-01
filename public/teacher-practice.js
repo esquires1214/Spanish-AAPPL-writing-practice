@@ -21,7 +21,7 @@
     let tmr; search.oninput = () => { clearTimeout(tmr); tmr = setTimeout(() => { f.student = search.value; load(); }, 300); };
     const stats = h('div', { class: 'row', style: 'margin-top:1rem' });
     const table = h('div', {});
-    const wsPicker = list.worksheets.length > 1 ? h('select', { onchange: e => { wid = e.target.value; pracTab(body); } },
+    const wsPicker = list.worksheets.length > 1 ? h('select', { 'aria-label': 'Class', style: 'width:auto;margin:0', onchange: e => { wid = e.target.value; pracTab(body); } },
       list.worksheets.map(w => h('option', { value: w.id, selected: w.id === wid }, `${w.course} · ${w.title}`))) : null;
     body.replaceChildren(
       h('div', { class: 'card' },

@@ -58,3 +58,4 @@ table.ws .en { font-style: italic; }
   .match-row { grid-template-columns: 1fr; gap: .4rem; }
   .accent-dock { top: 96px; }
 }
+.pages-ref { display: inline-block; background: var(--green-soft); color: var(--green-ink); border-radius: 999px; padding: .2rem .75rem; font-size: .9rem; margin: -.3rem 0 .4rem; }
