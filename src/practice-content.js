@@ -166,7 +166,151 @@ const ws1 = {
   ]
 };
 
-export const WORKSHEETS = { [ws1.id]: ws1 };
+
+// Spanish 4CP version: Intermediate Mid reading in #1, sentence frames in #2, English in #3, 4CP verbs in #4–#7.
+const sent = (id, prompt, checks, model) => ({ id, prompt, checks, model });
+const ws2 = {
+  id: 'u2p1cp',
+  course: 'Spanish 4CP',
+  unit: 'Unidad 2',
+  title: 'Ejercicios de práctica #1',
+  subtitle: 'Vocabulario pp. 15–18 y pasado p. 33 y p. 35',
+  activities: [
+    {
+      key: 'a1', type: 'match', title: 'Titulares y frases', pages: 'p. 9',
+      directions: 'Read the headlines and the sentences. Match each headline with the sentences that probably appeared in that article.',
+      options: [
+        { id: 'a', text: 'Puerto Rico es una mezcla de culturas. Palabras como “hamaca” y “huracán” vienen de los taínos, y la música de tambores refleja la herencia africana de la isla.' },
+        { id: 'b', text: 'Cuando era niño, mi abuelo trabajaba en el campo. Cada noche nos contaba historias de la colonización y de las tradiciones de su pueblo.' },
+        { id: 'c', text: 'La familia se mudó a Nueva York a causa del trabajo. A diferencia de la isla, allí hace mucho frío en invierno, pero la familia mantiene viva su cultura porque celebra las mismas tradiciones.' },
+        { id: 'd', text: 'Puerto Rico es un Estado Libre Asociado. Algunos estudiantes prefieren la estadidad porque los puertorriqueños tienen la ciudadanía estadounidense. Otros piensan que la independencia es importante para decidir su propio futuro.' },
+        { id: 'e', text: 'Bad Bunny usa su plataforma para hablar de los problemas de Puerto Rico. Sus canciones tienen mensajes poderosos, y muchos jóvenes escuchan la letra con atención.' },
+        { id: 'f', text: 'Hoy en día, muchos turistas alquilan apartamentos en la isla. Por un lado, el turismo trae dinero; por otro lado, las casas son muy caras para las familias boricuas.' }
+      ],
+      items: [
+        { id: '1', prompt: 'Bad Bunny: un cantante influyente que da voz a su gente', answer: 'e' },
+        { id: '2', prompt: 'La herencia taína, africana y española en la vida de hoy', answer: 'a' },
+        { id: '3', prompt: 'El turismo masivo cambia los barrios de San Juan', answer: 'f' },
+        { id: '4', prompt: 'Los abuelos recuerdan el pasado de la isla', answer: 'b' },
+        { id: '5', prompt: 'Una familia boricua en la diáspora', answer: 'c' },
+        { id: '6', prompt: 'Estudiantes debaten el futuro político de Puerto Rico', answer: 'd' }
+      ]
+    },
+    {
+      key: 'a2', type: 'open', title: 'Una sola oración', pages: 'pp. 9 y 24',
+      directions: 'Termina cada oración. Usa el comienzo y la expresión de transición en una sola oración.',
+      items: [
+        sent('1', 'La música de Bad Bunny refleja… — a diferencia de',
+          [{ label: 'refleja', any: ['refleja', 'reflejó', 'reflejaba'] }, { label: 'a diferencia de', any: ['a diferencia de'] }],
+          'La música de Bad Bunny refleja el orgullo boricua; a diferencia de otros artistas, él canta solo en español.'),
+        sent('2', 'Hoy en día Puerto Rico… — por un lado… por otro lado…',
+          [{ label: 'hoy en día', any: ['hoy en día'] }, { label: 'por un lado', any: ['por un lado'] }, { label: 'por otro lado', any: ['por otro lado'] }],
+          'Hoy en día Puerto Rico recibe muchos turistas; por un lado, el turismo trae dinero, por otro lado, las casas son más caras para las familias.'),
+        sent('3', 'La familia se mudó… — a causa de',
+          [{ label: 'se mudó', any: ['se mudó'] }, { label: 'a causa de', any: ['a causa de'] }],
+          'La familia se mudó a Nueva York a causa de los problemas económicos de la isla.')
+      ]
+    },
+    {
+      key: 'a3', type: 'select', title: 'Preterite or imperfect?', pages: 'pp. 35–38',
+      directions: 'Decide whether the preterite (P) or the imperfect (I) is the better choice.',
+      options: [{ id: 'P', text: 'Preterite (P)' }, { id: 'I', text: 'Imperfect (I)' }],
+      items: [
+        { id: '1', prompt: 'completed actions', answer: 'P' },
+        { id: '2', prompt: 'actions that happened over and over as a habit', answer: 'I' },
+        { id: '3', prompt: 'descriptions and background circumstances', answer: 'I' },
+        { id: '4', prompt: 'a series of actions, one after another, that are finished', answer: 'P' }
+      ]
+    },
+    {
+      key: 'a4', type: 'grid', title: 'Presente, pretérito, imperfecto', pages: 'presente pp. 29–33 · pretérito pp. 35–36 · imperfecto p. 38',
+      directions: 'Rellena la tabla. Usa la misma persona (yo, tú, él, nosotros, ellos…) que la forma que ya está en la fila.',
+      stripPronouns: true,
+      columns: [
+        { id: 'pres', label: 'Presente', sub: 'Do/Does' },
+        { id: 'pret', label: 'Pretérito', sub: 'Did' },
+        { id: 'imp', label: 'Imperfecto', sub: 'Used to do, was doing' }
+      ],
+      rows: [
+        { id: 'r1', given: { pret: 'yo me mudé' }, answers: { pres: ['me mudo'], imp: ['me mudaba'] } },
+        { id: 'r2', given: { pres: 'Bad Bunny canta' }, answers: { pret: ['cantó', 'bad bunny cantó'], imp: ['cantaba', 'bad bunny cantaba'] } },
+        { id: 'r3', given: { pres: 'yo soy' }, answers: { pret: ['fui'], imp: ['era'] } },
+        { id: 'r4', given: { imp: 'ella era' }, answers: { pres: ['es'], pret: ['fue'] } },
+        { id: 'r5', given: { imp: 'yo tenía' }, answers: { pres: ['tengo'], pret: ['tuve'] } },
+        { id: 'r6', given: { pres: 'hacemos' }, answers: { pret: ['hicimos'], imp: ['hacíamos'] } },
+        { id: 'r7', given: { pres: 'vas' }, answers: { pret: ['fuiste'], imp: ['ibas'] } },
+        { id: 'r8', given: { pres: 'pasan tiempo' }, answers: { pret: ['pasaron tiempo', 'pasaron'], imp: ['pasaban tiempo', 'pasaban'] } },
+        { id: 'r9', given: { pret: 'ayudé' }, answers: { pres: ['ayudo'], imp: ['ayudaba'] } },
+        { id: 'r10', given: { imp: 'yo aprendía' }, answers: { pres: ['aprendo'], pret: ['aprendí'] } },
+        { id: 'r11', given: { pres: 'refleja' }, answers: { pret: ['reflejó'], imp: ['reflejaba'] } },
+        { id: 'r12', given: { imp: 'representaban' }, answers: { pres: ['representan'], pret: ['representaron'] } }
+      ]
+    },
+    {
+      key: 'a5', type: 'grid', title: 'Yo: presente y pretérito', pages: 'presente pp. 29–33 · pretérito pp. 35–36',
+      directions: 'Rellena la tabla con la forma de yo y su traducción al inglés.',
+      stripPronouns: true,
+      columns: [
+        { id: 'inf', label: 'Infinitivo' },
+        { id: 'pres', label: 'YO presente' },
+        { id: 'enpres', label: 'Traducción al inglés', english: true },
+        { id: 'pret', label: 'YO pretérito' },
+        { id: 'enpret', label: 'Traducción al inglés', english: true }
+      ],
+      rows: [
+        ['crecer', ['crezco'], ['grow', 'grow up'], ['crecí'], ['grew', 'grew up']],
+        ['hablar', ['hablo'], ['speak', 'talk'], ['hablé'], ['spoke', 'talked']],
+        ['ser', ['soy'], ['am', 'be'], ['fui'], ['was', 'were']],
+        ['formar parte de', ['formo parte de', 'formo parte'], ['am part of', 'am a part of', 'form part of', 'belong to'], ['formé parte de', 'formé parte'], ['was part of', 'was a part of', 'formed part of', 'became part of', 'belonged to']],
+        ['participar', ['participo'], ['participate', 'participate in', 'take part', 'take part in'], ['participé'], ['participated', 'participated in', 'took part', 'took part in']],
+        ['lograr', ['logro'], ['achieve', 'accomplish', 'manage', 'manage to', 'succeed', 'attain', 'reach'], ['logré'], ['achieved', 'accomplished', 'managed', 'managed to', 'succeeded', 'attained', 'reached']],
+        ['mejorar', ['mejoro'], ['improve', 'get better', 'make better'], ['mejoré'], ['improved', 'got better', 'made better']],
+        ['decidir', ['decido'], ['decide'], ['decidí'], ['decided']],
+        ['vivir', ['vivo'], ['live'], ['viví'], ['lived']],
+        ['trabajar', ['trabajo'], ['work'], ['trabajé'], ['worked']]
+      ].map(([inf, pres, enpres, pret, enpret]) => ({ id: inf.split(' ')[0], given: { inf }, answers: { pres, enpres, pret, enpret } }))
+    },
+    {
+      key: 'a6', type: 'sentence', title: '¿Cómo se dice? — PRETÉRITO', pages: 'pp. 35–36',
+      directions: '¿Cómo se dice en español? Usa el PRETÉRITO. Termina cada oración con tus propias ideas.',
+      box: ['Hace + tiempo = (time) ago', 'ayer = yesterday', 'primero = first', 'luego / después = next, then', 'finalmente = finally'],
+      items: [
+        sent('1', 'Two years ago I moved (mudarse) to…',
+          [{ label: 'two years ago', any: ['hace dos años'] }, { label: 'I moved', any: ['me mudé'], hint: 'mudarse is reflexive: me + yo pretérito' }],
+          'Hace dos años me mudé a Boston.'),
+        sent('2', 'Yesterday I participated in…',
+          [{ label: 'yesterday', any: ['ayer'] }, { label: 'I participated', any: ['participé'] }],
+          'Ayer participé en un partido de fútbol.'),
+        sent('3', 'First I arrived at…',
+          [{ label: 'first', any: ['primero'] }, { label: 'I arrived', any: ['llegué'], hint: 'llegar → yo llegué (g → gu)' }],
+          'Primero llegué a la escuela a las siete.'),
+        sent('4', 'Next I looked for…',
+          [{ label: 'next', any: ['luego', 'después', 'entonces', 'más tarde'] }, { label: 'I looked for', any: ['busqué'], hint: 'buscar → yo busqué (c → qu); “for” is already inside buscar' }],
+          'Luego busqué a mis amigos en la cafetería.'),
+        sent('5', 'Then I met…',
+          [{ label: 'then', any: ['luego', 'después', 'entonces', 'más tarde'] }, { label: 'I met', any: ['conocí', 'me encontré con', 'me reuní con'], hint: 'meeting someone for the first time: conocer → yo conocí' }],
+          'Después conocí a la nueva profesora.'),
+        sent('6', 'Finally I left at ___ (time) because…',
+          [{ label: 'finally', any: ['finalmente', 'por fin', 'al final'] }, { label: 'I left', any: ['salí'] }, { label: 'at (time)', any: ['a la', 'a las'] }, { label: 'because', any: ['porque', 'ya que', 'a causa de'] }],
+          'Finalmente salí a las tres porque tenía práctica de fútbol.')
+      ]
+    },
+    {
+      key: 'a7', type: 'sentence', title: '¿Cómo se dice? — IMPERFECTO', pages: 'p. 38',
+      directions: '¿Cómo se dice en español? Usa el IMPERFECTO. Termina cada oración con tus propias ideas.',
+      items: [
+        sent('1', 'I used to have…', [{ label: 'I used to have', any: ['tenía'] }], 'Tenía un perro que se llamaba Coco.'),
+        sent('2', 'I used to see/watch…', [{ label: 'I used to see/watch', any: ['veía', 'miraba'], hint: 'ver is irregular in the imperfect: yo veía' }], 'Veía la tele con mi familia los domingos.'),
+        sent('3', 'I used to help…', [{ label: 'I used to help', any: ['ayudaba'] }], 'Ayudaba a mi abuela en la cocina.'),
+        sent('4', 'I was able to…', [{ label: 'I was able to', any: ['podía'] }], 'Podía nadar muy rápido.'),
+        sent('5', 'I wanted…', [{ label: 'I wanted', any: ['quería'] }], 'Quería ser astronauta.'),
+        sent('6', 'I was trying to…', [{ label: 'I was trying to', any: ['intentaba', 'trataba de'] }], 'Intentaba aprender a tocar la guitarra.')
+      ]
+    }
+  ]
+};
+
+export const WORKSHEETS = { [ws1.id]: ws1, [ws2.id]: ws2 };
 export const DEFAULT_WORKSHEET = ws1.id;
 
 // ---------- checking ----------
@@ -245,7 +389,7 @@ export function publicContent(ws) {
   return {
     id: ws.id, title: ws.title, subtitle: ws.subtitle, course: ws.course, unit: ws.unit,
     activities: ws.activities.map(a => ({
-      key: a.key, type: a.type, title: a.title, directions: a.directions, box: a.box,
+      key: a.key, type: a.type, title: a.title, directions: a.directions, box: a.box, pages: a.pages,
       options: a.type === 'match' || a.type === 'select' ? a.options : undefined,
       items: a.items ? a.items.map(i => ({ id: i.id, prompt: i.prompt, checklist: a.type === 'open' ? i.checks.map(c => c.label) : undefined })) : undefined,
       columns: a.columns, rows: a.rows ? a.rows.map(r => ({ id: r.id, given: r.given })) : undefined
