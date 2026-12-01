@@ -144,3 +144,21 @@ test('teacher views, export, close', async () => {
   await teacher('POST', '/api/teacher/prac/u2p1/open', { open: false });
   assert.equal((await device()('POST', `${P}/start`, { name: 'Bo Diaz', block: 'C' })).status, 403);
 });
+
+test('4CP worksheet has its own link, attempts and teacher view', async () => {
+  const cp = device();
+  assert.equal((await cp('GET', '/practica/u2p1cp')).status, 200);
+  await teacher('POST', '/api/teacher/prac/u2p1cp/open', { open: true });
+  const r = await cp('POST', '/api/prac/u2p1cp/start', { name: 'Ana Ruiz', block: 'B' });
+  assert.equal(r.data.resumed, false); // separate from the 4H attempt with the same name
+  const me = await cp('GET', '/api/prac/u2p1cp/me');
+  assert.equal(me.data.attempt.course, 'Spanish 4CP');
+  const WS2 = WORKSHEETS.u2p1cp;
+  const a1 = await cp('POST', '/api/prac/u2p1cp/activity/a1', { answers: answerKey(WS2.activities[0]) });
+  assert.equal(a1.data.done, true);
+  const a6 = await cp('POST', '/api/prac/u2p1cp/activity/a6', { answers: { 6: 'Finalmente salí a las tres porque tenía práctica.' } });
+  assert.equal(a6.data.try1.result.items['6'].status, 'right');
+  const ws = (await teacher('GET', '/api/teacher/prac/worksheets')).data.worksheets;
+  assert.deepEqual(ws.map(w => w.course), ['Spanish 4H', 'Spanish 4CP']);
+  assert.equal((await teacher('GET', '/api/teacher/prac/u2p1cp/rows')).data.length, 1);
+});
